@@ -1,53 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="common.js"></script>
-    <script src="index.js"></script>
-    <link href="simple.min.css" rel="stylesheet">
-    <title>Share your secret</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Encrypt a message · sebb.fr</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/common.js"></script>
+  <script defer src="/openpgp.min.js"></script>
+  <script defer src="/index.js"></script>
+  <script defer src="/ui.js"></script>
 </head>
-
-<body>
-    <header>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/encrypt.html">Encrypt</a>
-            <a href="/decrypt.html">Decrypt</a>
-            <a href="/hash.txt">Source hash</a>
-        </nav>
-        <h3 style="margin: 0 auto">Share your Secrets</h1>
-        <p>A simple and secure? way to share secrets</p>
-    </header>
-
-    <main>
-        <h3>Encrypt your secret</h3>
-        <details>
-            <summary>Public Key</summary>
-            <textarea type="text" id="textarea-pubk" placeholder="-----BEGIN PGP PUBLIC KEY BLOCK...."></textarea>
-        </details>
-        <div class="btn-group" role="group">
-            <textarea type="text" id="textarea-message" placeholder="Type your secret"></textarea>
-            <button type="button"
-                onclick="encrypt('textarea-pubk', 'textarea-message', 'textarea-encrypted-message');">Encrypt</button>
-            <button type="button" id="button-cp-m" onclick="copyValueToClipBoard('button-cp-m', 'textarea-encrypted-message');">Copy message</button>
-            <textarea readonly type="text" id="textarea-encrypted-message" placeholder="..."></textarea>
-        </div>
-    </main>
-    <footer>
-        <p>Share your secret was created by sebb.</p>
-        <p><a href="/version.txt">version</a></p>
-    </footer>
-    <script>
-        document.body.onload = function()
-        {
-            setUrlParamValue('textarea-pubk');
-        }
-    </script>
-    <script src="openpgp.min.js"></script>
+<body data-page="encrypt">
+  <header>
+    <a class="brand" href="https://www.sebb.fr/"><img src="/logo.svg" width="32" height="32" alt="">sebb.fr</a>
+    <nav aria-label="Share your secrets">
+      <a href="/">Receive</a>
+      <a href="/encrypt.html" aria-current="page">Encrypt</a>
+      <a href="/decrypt.html">Decrypt</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Encrypt a message<span>.</span></h1>
+        <p>Write your message, then copy the encrypted text and send it back to the person who shared the link.</p>
+      </div>
+      <img src="/lock.svg" width="126" height="108" alt="">
+    </div>
+    <section>
+      <h2>Send a secret</h2>
+      <details open>
+        <summary>Recipient’s public key</summary>
+        <textarea id="textarea-pubk" aria-label="Recipient’s public key" placeholder="Paste the public key here" spellcheck="false"></textarea>
+      </details>
+      <label for="textarea-message">Your message</label>
+      <textarea id="textarea-message" placeholder="Type your secret here" autocomplete="off" spellcheck="false"></textarea>
+      <button class="primary" id="button-encrypt">Encrypt message</button>
+      <p role="alert"></p>
+      <div hidden class="result" aria-live="polite">
+        <label for="textarea-encrypted-message">Send this encrypted text</label>
+        <textarea readonly id="textarea-encrypted-message" spellcheck="false"></textarea>
+        <button id="button-cp-m" data-copy="textarea-encrypted-message">Copy encrypted message</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://www.sebb.fr/">← Back to sebb.fr</a>
+    <a href="/hash.txt">Source hashes</a>
+    <a href="/version.txt">Version</a>
+  </footer>
 </body>
-
 </html>

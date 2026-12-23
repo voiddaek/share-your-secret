@@ -1,24 +1,41 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="common.js"></script>
-    <script src="qrcode.js"></script>
-    <script src="qrcode.min.js"></script>
-    <title>Share your secret</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Scan to encrypt · sebb.fr</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/common.js"></script>
+  <script defer src="/qrcode.min.js"></script>
+  <script defer src="/qrcode.js"></script>
+  <script defer src="/ui.js"></script>
 </head>
-
-<body style="text-align: center;">
-    <div id="qrcode" style="display: inline-block;"></div>
-    <script>
-        document.body.onload = function()
-        {
-            setQrCodeUrlParamValue('qrcode');
-        }
-    </script>
+<body data-page="qrcode">
+  <header>
+    <a class="brand" href="https://www.sebb.fr/"><img src="/logo.svg" width="32" height="32" alt="">sebb.fr</a>
+    <nav aria-label="Share your secrets">
+      <a href="/">Receive</a>
+      <a href="/encrypt.html">Encrypt</a>
+      <a href="/decrypt.html">Decrypt</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Scan to encrypt<span>.</span></h1>
+        <p>Scan this code to open the message form on another device.</p>
+      </div>
+      <img src="/lock.svg" width="126" height="108" alt="">
+    </div>
+    <div id="qrcode"></div>
+    <p role="alert"></p>
+  </main>
+  <footer>
+    <a href="https://www.sebb.fr/">← Back to sebb.fr</a>
+    <a href="/hash.txt">Source hashes</a>
+    <a href="/version.txt">Version</a>
+  </footer>
 </body>
-
 </html>

@@ -1,61 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="common.js"></script>
-    <script src="index.js"></script>
-    <link href="simple.min.css" rel="stylesheet">
-    <title>Share your secret</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Share your secrets · sebb.fr</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/common.js"></script>
+  <script defer src="/openpgp.min.js"></script>
+  <script defer src="/index.js"></script>
+  <script defer src="/ui.js"></script>
 </head>
-
-<body>
-    <header>
-        <nav>
-            <a href="/">Home</a>
-            <a href="/encrypt.html">Encrypt</a>
-            <a href="/decrypt.html">Decrypt</a>
-            <a href="/hash.txt">Source hash</a>
-        </nav>
-        <h3 style="margin: 0 auto">Share your Secrets</h1>
-            <p>A simple and secure? way to share secrets</p>
-    </header>
-
-    <main>
-        <h3>How to</h3>
-        <ol>
-            <li>Paste your private key or click directly <mark>Generate link</mark> below to generate a link.</li>
-            <li>Share the link and ask the person to encrypt their secret.</li>
-            <li>Ask them to share the encrypted secret (using whatever method).</li>
-            <li>Decrypt the secret</li>
-        </ol>
-        <h3>Generate a link</h3>
-        <div>
-            <button type="button" id="button-cp-pk" onclick="copyValueToClipBoard('button-cp-pk', 'textarea-pk');">Copy private key</button>
-            <textarea type="text" id="textarea-pk" placeholder="-----BEGIN PGP PRIVATE KEY...."></textarea>
-        </div>
-        <div>
-            <button type="button" id="generateURL" onclick="generateURL('textarea-pk', 'textarea-url', 'qrcode');">Generate link</button>
-            <button type="button" id="button-cp-url" onclick="copyValueToClipBoard('button-cp-url', 'textarea-url');">Copy link</button>
-            <button type="button" id="button-qrcode" onclick="openQrCodeTab('textarea-url')">QRCODE</button>
-            <textarea type="text" readonly id="textarea-url" placeholder="http(s)://something.tld/somewhere/to/encrypt"></textarea>
-        </div>
-        <h3>Decrypt a secret</h3>
-        <div>
-            <textarea type="text" id="textarea-encrypted-message" placeholder="Encrypted message"></textarea>
-            <button type="button" id="button-decrypt"
-                onclick="decrypt('textarea-pk', 'textarea-encrypted-message', 'textarea-decrypted-message');">Decrypt</button>
-            <button type="button" id="button-cp-dm" onclick="copyValueToClipBoard('button-cp-dm', 'textarea-decrypted-message');">Copy message</button>
-            <textarea type="text" id="textarea-decrypted-message" placeholder="Decrypted message"></textarea>
-        </div>
-    </main>
-    <footer>
-        <p>Share your secret was created by sebb.</p>
-        <p><a href="/version.txt">version</a></p>
-    </footer>
-    <script src="openpgp.min.js"></script>
+<body data-page="index">
+  <header>
+    <a class="brand" href="https://www.sebb.fr/"><img src="/logo.svg" width="32" height="32" alt="">sebb.fr</a>
+    <nav aria-label="Share your secrets">
+      <a href="/" aria-current="page">Receive</a>
+      <a href="/encrypt.html">Encrypt</a>
+      <a href="/decrypt.html">Decrypt</a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div>
+        <h1>Share your secrets<span>.</span></h1>
+        <p>Send someone a link to encrypt a message. They send the encrypted text back to you, and you open it here.</p>
+      </div>
+      <img src="/lock.svg" width="126" height="108" alt="">
+    </div>
+    <section>
+      <h2>Create a link</h2>
+      <p>Keep this tab open or save your private key before leaving. You’ll need it to read the reply.</p>
+      <details>
+        <summary>Private key <small>Use an existing key or generate one below</small></summary>
+        <label for="textarea-pk">Your private key</label>
+      <textarea id="textarea-pk" placeholder="Paste your private key here" autocomplete="off" spellcheck="false"></textarea>
+      <button id="button-cp-pk" data-copy="textarea-pk" disabled>Copy private key</button>
+      </details>
+      <button class="primary" id="generateURL">Generate link →</button>
+      <p role="alert"></p>
+      <div hidden class="result" aria-live="polite">
+        <label for="textarea-url">Share this link</label>
+        <textarea readonly id="textarea-url" spellcheck="false"></textarea>
+        <button class="primary" id="button-cp-url" data-copy="textarea-url">Copy link</button>
+        <button id="button-qrcode">Show QR code</button>
+        <p>Keep the private key above to yourself.</p>
+      </div>
+    </section>
+    <section>
+      <h2>Read the reply</h2>
+      <label for="textarea-encrypted-message">Encrypted message</label>
+      <textarea id="textarea-encrypted-message" placeholder="Paste the encrypted reply here" autocomplete="off" spellcheck="false"></textarea>
+      <button class="primary" id="button-decrypt">Decrypt message</button>
+      <p role="alert"></p>
+      <div hidden class="result" aria-live="polite">
+        <label for="textarea-decrypted-message">Decrypted message</label>
+        <textarea readonly id="textarea-decrypted-message" spellcheck="false"></textarea>
+        <button id="button-cp-dm" data-copy="textarea-decrypted-message">Copy message</button>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="https://www.sebb.fr/">← Back to sebb.fr</a>
+    <a href="/hash.txt">Source hashes</a>
+    <a href="/version.txt">Version</a>
+  </footer>
 </body>
-
 </html>
